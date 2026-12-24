@@ -1,0 +1,24 @@
+- name: Install packages
+  hosts: servers
+  become: yes
+
+  vars:
+    packages_to_install:
+      - openjdk-17-jdk
+      - zip
+      - unzip
+      - wget
+      - apache2
+      - nginx
+
+  tasks:
+    - name: Install Package
+      apt:
+        name: "{{ item }}"
+        state: present
+      loop: "{{ packages_to_install }}"
+
+    - name: Show message
+      debug:
+        msg: "Installing {{ item }}"
+      loop: "{{ packages_to_install }}"
