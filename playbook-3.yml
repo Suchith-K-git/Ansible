@@ -1,0 +1,8 @@
+- name: Installing Packages
+  hosts: servers
+  become: yes
+  tasks:
+    - name: installing httpd
+      apt:
+        name: apache2
+        state: present
